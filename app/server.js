@@ -32,13 +32,6 @@ let mongoUrlLocal = "mongodb://admin:password@localhost:27017";
 const mongoUrlLocal =
   `mongodb://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${mongoServer}:27017`;
 
-if (!username || !password || !mongoServer) {
-  throw new Error("Set MONGO_DB_USERNAME, MONGO_DB_PWD, and MONGO_DB_SERVER in compose.yaml.");
-}
-
-const mongoUrlLocal =
-  `mongodb://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${mongoServer}:27017`;
-
 // pass these options to mongo client connect request to avoid DeprecationWarning for current Server Discovery and Monitoring engine
 let mongoClientOptions = { useNewUrlParser: true, useUnifiedTopology: true };
 
