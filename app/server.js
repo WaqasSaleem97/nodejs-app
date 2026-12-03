@@ -20,11 +20,24 @@ app.get('/profile-picture', function (req, res) {
   res.end(img, 'binary');
 });
 
+// using the values of environmental variables
+const username = process.env.MONGO_DB_USERNAME || "admin";
+const password = process.env.MONGO_DB_PWD || "password";
+const mongoServer = process.env.MONGO_DB_SERVER || "localhost";
+
 // use when starting application locally
-let mongoUrlLocal = "mongodb://admin:password@mongo:27017";
+let mongoUrlLocal = "mongodb://admin:password@localhost:27017";
 
 // use when starting application as docker container
-let mongoUrlDocker = "mongodb://admin:password@mongodb:27017";
+const mongoUrlLocal =
+  `mongodb://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${mongoServer}:27017`;
+
+if (!username || !password || !mongoServer) {
+  throw new Error("Set MONGO_DB_USERNAME, MONGO_DB_PWD, and MONGO_DB_SERVER in compose.yaml.");
+}
+
+const mongoUrlLocal =
+  `mongodb://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${mongoServer}:27017`;
 
 // pass these options to mongo client connect request to avoid DeprecationWarning for current Server Discovery and Monitoring engine
 let mongoClientOptions = { useNewUrlParser: true, useUnifiedTopology: true };
