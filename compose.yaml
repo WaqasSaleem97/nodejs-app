@@ -4,7 +4,7 @@ services:
     image: my-app:1.0
     container_name: my-app
     ports:
-      - "8006:3000"
+      - "3000:3000"
     environment:
       MONGO_DB_USERNAME: admin
       MONGO_DB_PWD: password
